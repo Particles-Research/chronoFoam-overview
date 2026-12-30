@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>chronoFoam overview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Open-source software that couples OpenFOAM with Project Chrono to simulate floating and moored structures in waves.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="chronoFoam overview">
+<meta property="og:description" content="Simulates floating and moored structures in waves by coupling OpenFOAM with Project Chrono.">
+<meta property="og:image" content="https://particles-research.github.io/chronoFoam-overview/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://particles-research.github.io/chronoFoam-overview/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232b2278'/%3E%3Cpath d='M3 21q6.500-7 13 0t13 0' fill='none' stroke='%23f0993f' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#211f1e);--ink:light-dark(#1f1c1b,#f3efec);--soft:light-dark(#5b5552,#b9b1ac);--line:light-dark(#d9d3cf,#45403d);--bar:light-dark(#e07b1f,#f0993f);--deep:light-dark(#2b2278,#1c1656);--link:light-dark(#2b2278,#b6aeff);--tint:light-dark(#fbeedd,#33291f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--bar);outline-offset:3px}
+h1,h2,h3{font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5vw,52px)}
+h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:14px}
+h3{font-size:19px;line-height:1.25;margin-bottom:6px}
+p{margin:0 0 14px;max-width:68ch}
+.band{padding:clamp(36px,5vw,68px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.soft{color:var(--soft)}
+
+.hero{background:#615c59;color:#fff;overflow:hidden}
+.hero .band{padding-bottom:0}
+.hero p{font-size:19px;line-height:1.45}
+.hero .note{font-size:16px}
+.hero figure{margin:12px 0 0}
+.hero img{display:block;width:100%;height:auto}
+.hero figcaption{padding:14px max(5vw,16px) 6px;font-size:15px;background:var(--bg);color:var(--soft)}
+.hero figcaption span{display:block;max-width:1240px;margin:auto}
+@media(min-width:960px){.hero .txt{width:46%}.hero figure{margin-top:-8vw}.hero .in{position:relative;z-index:1}}
+
+nav{border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:26px;padding:4px max(5vw,16px);max-width:calc(1240px + 10vw);margin:auto}
+nav a{flex:none;line-height:44px;text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline}
+.scroll{overflow-x:auto}
+
+.flow{background:var(--deep);color:#fff}
+.flow .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:28px;margin-top:26px;align-items:stretch}
+.side{background:#fff;color:#1f1c1b;padding:22px}
+.side p,.side ul{font-size:16px;margin:0}
+.side ul{padding-left:18px}
+.mid{display:flex;flex-direction:column;justify-content:center;gap:20px}
+.ar{text-align:center;font-weight:500}
+.ar i{display:block;height:14px;margin-top:6px;background:linear-gradient(#f0993f,#f0993f) center/100% 3px no-repeat;position:relative}
+.ar i::after{content:"";position:absolute;top:0;right:-2px;border:7px solid transparent;border-left:13px solid #f0993f;border-right:0}
+.ar.back i::after{right:auto;left:-2px;border:7px solid transparent;border-right:13px solid #f0993f;border-left:0}
+.flow .end{margin:24px 0 0}
+@media(max-width:760px){.flow .g{grid-template-columns:minmax(0,1fr)}}
+
+.caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 44px;margin-top:26px}
+.caps div{border-top:3px solid var(--bar);padding-top:12px}
+.caps p{margin:0}
+
+table{border-collapse:collapse;width:100%;margin-top:18px}
+th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}
+th{font-weight:600}
+td:first-child{font-weight:500}
+
+.stats{background:var(--tint)}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(46%,170px),1fr));gap:22px 32px;margin:24px 0 38px}
+.big b{display:block;font-size:clamp(30px,4vw,46px);font-weight:600;line-height:1.05;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px 60px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin-bottom:14px}
+.row span:nth-child(2){font-variant-numeric:tabular-nums;font-weight:600}
+.row i{grid-column:1/-1;height:12px;background:var(--line)}
+.row i::before{content:"";display:block;height:100%;width:var(--w);background:var(--bar)}
+
+.mx{border-collapse:separate;border-spacing:6px;margin-left:-6px;width:calc(100% + 12px)}
+.mx th,.mx td{border:0;padding:12px}
+.mx td{background:var(--deep);color:#fff;font-weight:500}
+.mx th{padding-left:0}
+
+.docs{columns:2 360px;column-gap:60px;margin:0;padding-left:20px}
+.docs li{margin-bottom:9px;break-inside:avoid}
+.foot{background:#615c59;color:#fff}
+.foot a{color:#fff}
+.foot dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:24px 40px;margin:0}
+.foot dt{font-weight:600;font-size:19px;margin-bottom:4px}
+.foot dd{margin:0}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:inline;border:0;padding:0}.stack td:first-child,.stack td:last-child{display:block}.stack td:first-child{font-weight:600;font-size:17px}.stack td:nth-child(3)::before{content:", "}.stack td:nth-child(4)::before{content:", mooring: "}.stack td:nth-child(3),.stack td:nth-child(4){text-transform:lowercase}.mx{font-size:14px;border-spacing:4px}.mx th,.mx td{padding:9px 7px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="band"><div class="in"><div class="txt">
+    <h1>chronoFoam</h1>
+    <p style="margin-top:14px">Simulates floating and moored structures in waves by coupling the flow solver OpenFOAM with the multibody dynamics engine Project Chrono.</p>
+    <p class="note">Open source under GPL-3.0-or-later. The source repository opens when the accompanying paper is published; this page gives an overview until then.</p>
+  </div></div></div>
+  <figure>
+    <img src="hero.jpg" width="1800" height="686" alt="Simulation of a floating wind turbine platform and tower in regular waves, with three mooring lines running down to the seabed">
+    <figcaption><span>IEA 15 MW turbine on the VolturnUS-S floating platform, held by three mooring lines in waves 10 m high. 25.9 million cells, with an overset mesh that moves with the platform and tower. The rotor is included as mass only.</span></figcaption>
+  </figure>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+  <a href="#coupling">Coupling</a><a href="#capabilities">Capabilities</a><a href="#cases">Cases</a><a href="#code">Code</a><a href="#testing">Testing</a><a href="#documentation">Documentation</a><a href="#licence">Licence and contact</a>
+</div></nav>
+
+<main>
+<section class="band flow" id="coupling"><div class="in">
+  <h2>Two solvers advance together, one time step at a time</h2>
+  <p>The flow and the structure run as separate programs. The preCICE library passes data between them, also when their meshes do not match.</p>
+  <div class="g">
+    <div class="side"><h3>OpenFOAM</h3><ul><li>Water and air with a free surface</li><li>Wave generation and absorption</li><li>Meshes that deform, or overset meshes that move with each body</li><li>Parallel with MPI</li></ul></div>
+    <div class="mid">
+      <div class="ar">Forces on each body<i></i></div>
+      <div class="ar">Water velocity at the mooring lines (optional)<i></i></div>
+      <div class="ar back">Motion of each body<i></i></div>
+    </div>
+    <div class="side"><h3>Project Chrono</h3><ul><li>Rigid bodies in six degrees of freedom</li><li>Joints between bodies</li><li>Mooring lines</li><li>Contact with the seabed</li></ul></div>
+  </div>
+  <p class="end">With implicit coupling, both sides repeat a time step until forces and motion agree. Light bodies in water need this to stay stable.</p>
+</div></section>
+
+<section class="band" id="capabilities"><div class="in">
+  <h2>What it can simulate</h2>
+  <div class="caps">
+    <div><h3>Floating bodies</h3><p>One or more rigid bodies of any closed shape, read from OBJ or STL files. Mass and inertia come from the shape or are given directly.</p></div>
+    <div><h3>Joints</h3><p>Welds, hinges, sliders, cylindrical and ball joints, set by choosing which of the six relative motions are locked.</p></div>
+    <div><h3>Mooring lines</h3><p>Spring-damper lines or lumped-mass lines with drag and added mass from Morison’s equation. Lines can sample the simulated wave flow at every node.</p></div>
+    <div><h3>Seabed</h3><p>Flat beds or measured bathymetry, with friction. Anchors and resting line sections are placed on the bed automatically.</p></div>
+    <div><h3>Large motions</h3><p>Deforming meshes for small motions, and overset meshes that move rigidly with each body for large ones.</p></div>
+    <div><h3>Multigrid on overset meshes</h3><p>The petsc4OversetFoam library opens OpenFOAM’s overset pressure equation to the multigrid solvers of PETSc and hypre.</p></div>
+    <div><h3>Waves on any wall</h3><p>OpenFOAM’s wave generation and absorption models, extended to vertical walls facing any horizontal direction.</p></div>
+    <div><h3>Calm start</h3><p>Mooring lines settle into equilibrium before the coupled run begins.</p></div>
+    <div><h3>Long runs</h3><p>Coupled simulations can restart from saved times. Two-dimensional studies run in a dedicated quasi-2D mode.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="cases" style="padding-top:0"><div class="in">
+  <h2>11 documented cases, ready to run</h2>
+  <p>Each case has its own guide, mesh generation and run scripts.</p>
+  <table class="stack"><thead><tr><th>Case</th><th>Mesh</th><th>Loading</th><th>Mooring</th><th>Shows</th></tr></thead><tbody id="ct"></tbody></table>
+</div></section>
+
+<section class="band stats" id="code"><div class="in">
+  <h2>The code in numbers</h2>
+  <p>Release of 28 December 2026. Line counts include comments and blank lines.</p>
+  <div class="big">
+    <div><b>15,600</b>lines of C++ in 56 files</div>
+    <div><b>26%</b>of the non-blank C++ lines are comments</div>
+    <div><b>20,000</b>lines of tests, kept in the development repository</div>
+    <div><b>14</b>release snapshots since September 2026</div>
+  </div>
+  <div class="two">
+    <div><h3 style="margin-bottom:14px">C++ lines by task</h3><div id="b1"></div><p class="soft" style="font-size:15px">petsc4OversetFoam extends petsc4Foam, a module distributed with OpenFOAM, and its count includes that code.</p></div>
+    <div><h3 style="margin-bottom:14px">Lines by file type</h3><div id="b2"></div><p class="soft" style="font-size:15px">Most of the shell scripts belong to the 11 cases.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="testing"><div class="in">
+  <h2>665 tests pass on every supported combination</h2>
+  <p>The full test suite of the solver runs automatically on four OpenFOAM releases with two Chrono releases. It compares results with exact solutions, published values and separate implementations.</p>
+  <table class="mx"><thead><tr><th>OpenFOAM</th><th>Chrono 9.0.1</th><th>Chrono 10.0.0</th><th>Extension tests</th></tr></thead><tbody id="tm"></tbody></table>
+  <p style="margin-top:14px">Extension tests cover the overset multigrid library, including parallel runs, and the wave models. Results are from 28 December 2026. Coupled simulations are not part of the automatic tests; they are run separately with the cases above.</p>
+</div></section>
+
+<section class="band" id="documentation" style="padding-top:0"><div class="in">
+  <h2>About 46,000 words of documentation</h2>
+  <p>The user manual, the architecture document, a guide for each case and a guide for each extension are part of the release. They cover:</p>
+  <ul class="docs">
+    <li>Installation, dependencies and supported versions</li>
+    <li>Running a case, step by step, and creating a new one</li>
+    <li>Every input option for bodies, joints, mooring lines and seabed</li>
+    <li>Choice of structural solver and time integrator</li>
+    <li>Coupling settings and data exchanged through preCICE</li>
+    <li>Settling the mooring lines before a coupled run</li>
+    <li>Restarting a coupled run</li>
+    <li>Architecture with 8 diagrams: data flow, mooring models, overset mesh motion, constraints, restart</li>
+    <li>Overset multigrid library: installation, options and limits</li>
+    <li>Extensions to the preCICE adapter for OpenFOAM, and what each one changes</li>
+  </ul>
+</div></section>
+</main>
+
+<footer class="band foot" id="licence"><div class="in"><dl>
+  <div><dt>Licence</dt><dd>GPL-3.0-or-later for chronoFoam and all its extensions.</dd></div>
+  <div><dt>Builds on</dt><dd><a href="https://www.openfoam.com/">OpenFOAM</a> v2412 to v2606, <a href="https://projectchrono.org/">Project Chrono</a> 9.0 to 10.0, <a href="https://precice.org/">preCICE</a> 3 and <a href="https://petsc.org/">PETSc</a> 3.15 or newer.</dd></div>
+  <div><dt>Author and contact</dt><dd>Sina Haeri, through <a href="https://github.com/sihaeri">github.com/sihaeri</a></dd></div>
+  <div><dt>How to cite</dt><dd>Haeri, S. chronoFoam, release of 28 December 2026 (snapshot-20261228-f9f8261d42e7). Particles-Research, GitHub.</dd></div>
+</dl></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const cases=[
+['Pitching caisson','Deforming','Free decay','None','Pitch motion of two welded caissons in still water'],
+['Pitching caisson, increments','Deforming','Free decay','None','Same case with motion passed as increments'],
+['Pitching caisson, overset','Overset','Free decay','None','Same case on an overset mesh, for comparison'],
+['Rising buoy','Overset','Release under water','One tether','Tether tension against a published benchmark'],
+['Two linked caissons','Deforming','Release from rest','Four lines','Joint, mooring lines and seabed friction together'],
+['Floating box, 3D','Deforming','Waves','None','Six degrees of freedom in regular waves'],
+['Floating box, quasi-2D','Deforming','Waves','None','The quickest coupled case'],
+['Moored box','Deforming','Waves','Two lines','Mooring loads from the simulated wave flow'],
+['Moored box, overset','Overset','Waves','Two lines','Same box and lines on an overset mesh'],
+['Moored box on uneven seabed','Deforming','Waves','Two lines','Frictional contact with a wavy seabed'],
+['Floating box with multigrid','Overset','Spring release','Spring','Overset multigrid library alone, without Chrono']];
+$('ct').innerHTML=cases.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');
+const bars=(id,d)=>{const m=Math.max(...d.map(r=>r[1]));$(id).innerHTML=d.map(([n,v])=>`<div class="row"><span>${n}</span><span>${v.toLocaleString('en-GB')}</span><i style="--w:${100*v/m}%"></i></div>`).join('')};
+bars('b1',[['Coupling, input and restart',4075],['Overset multigrid (petsc4OversetFoam)',3973],['Mooring lines and seabed',3143],['Bodies, joints and constraints',1682],['Settling before the run',1019],['Overset mesh motion',776],['Adapter and wave extensions',652],['Output for visualisation',309]]);
+bars('b2',[['OpenFOAM case files',17767],['C++',15631],['Shell scripts',11220],['Documentation (Markdown)',5369],['Python',2552]]);
+$('tm').innerHTML=['v2412','v2506','v2512','v2606'].map(v=>`<tr><th>${v}</th><td>665 passed</td><td>665 passed</td><td>34 passed</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
