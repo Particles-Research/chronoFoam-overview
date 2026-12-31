@@ -89,6 +89,11 @@ td:first-child{font-weight:500}
 .dec svg{display:block;width:100%;height:230px;margin-top:14px}
 .dec text{fill:var(--soft);font-size:13px}
 .dec figcaption{margin-top:6px;font-size:16px}
+.duo{display:grid;gap:30px clamp(18px,4vw,52px);margin-top:18px}
+@media(min-width:860px){.duo{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.duo figure{margin:0}
+.duo svg{display:block;width:100%;height:320px;margin-top:8px}
+.duo text{fill:var(--soft);font-size:13px}
 .key{display:inline-block;vertical-align:middle;margin:0 7px 2px 0}
 .docs{columns:2 360px;column-gap:60px;margin:0;padding-left:20px}
 .docs li{margin-bottom:9px;break-inside:avoid}
@@ -186,6 +191,14 @@ td:first-child{font-weight:500}
     <figure><h3>Roll</h3><img src="flow-roll.png" width="835" height="442" alt="Streamlines around the box in roll: water circulates around its lower edges"><svg data-m="roll" role="img" aria-label="Roll over time, simulation and experiment"></svg><figcaption>Period 1.80 s, measured 1.74 s (3.6% longer)</figcaption></figure>
   </div>
   <p class="soft" style="font-size:15px;margin-top:20px">Each motion is divided by its own offset at the release, because the simulated and measured releases differ: 41 and 34 mm in heave, 5.0° and 5.4° in pitch, 5.0° and 5.5° in roll.</p>
+
+  <h2 style="margin-top:56px">Compared with theory: a swinging chain</h2>
+  <p>This test checks the mooring line model on its own. A chain 1 m long, pinned at the top, is released from a small angle and swings freely. Huang, Shin and Sung (2007) give the solution for small swings as a series. Over 10 s, about six swings, the free end of the simulated chain is never more than 2.1 mm away from it.</p>
+  <p><span class="key" style="width:26px;height:3px;background:var(--bar)"></span>chronoFoam, 100 segments &emsp;<span class="key" style="width:8px;height:8px;border-radius:50%;background:var(--ink)"></span>Series solution</p>
+  <div class="duo">
+    <figure><h3>The whole chain during the first swing</h3><svg id="ch1" role="img" aria-label="Shape of the hanging chain at eight moments of the first swing, simulation and series solution"></svg><figcaption class="soft" style="font-size:15px">Sideways motion is enlarged.</figcaption></figure>
+    <figure><h3>Sideways position of the free end, in cm</h3><svg id="ch2" role="img" aria-label="Sideways position of the free end over ten seconds, simulation and series solution"></svg></figure>
+  </div>
 </div></section>
 
 <section class="band" id="documentation" style="padding-top:0"><div class="in">
@@ -242,6 +255,19 @@ v.innerHTML=[-1,0,1].map(y=>`<line x1="${l}" x2="${w-r}" y1="${Y(y)}" y2="${Y(y)
 +e.map(([x,y])=>`<circle cx="${X(Math.max(x,0)).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="2.3" fill="var(--ink)"/>`).join('')};
 const ro=new ResizeObserver(q=>q.forEach(x=>draw(x.target)));
 document.querySelectorAll('#dec svg').forEach(v=>{draw(v);ro.observe(v)});
+const C={"s":[3.14,3.12,3.04,2.92,2.75,2.53,2.25,1.93,1.56,1.14,0.68,0.16,-0.41,-1.03,-1.69,-2.4,-3.1,-3.62,-3.82,-3.81,-3.72,-3.6,-3.4,-3.13,-2.82,-2.49,-2.12,-1.73,-1.33,-0.91,-0.49,-0.07,0.35,0.77,1.17,1.56,1.93,2.28,2.6,2.89,3.14,3.34,3.5,3.6,3.63,3.57,3.39,3.05,2.52,1.81,0.96,0.17,-0.43,-0.91,-1.38,-1.83,-2.21,-2.5,-2.73,-2.92,-3.06,-3.14,-3.16,-3.14,-3.06,-2.94,-2.78,-2.56,-2.31,-2.01,-1.67,-1.29,-0.87,-0.41,0.08,0.6,1.17,1.76,2.38,2.99,3.54,3.92,4.08,4.0,3.71,3.36,3.08,2.8,2.42,1.96,1.51,1.09,0.67,0.23,-0.22,-0.63,-1.03,-1.42,-1.79,-2.12,-2.43,-2.71,-2.95,-3.14,-3.3,-3.4,-3.45,-3.44,-3.34,-3.16,-2.86,-2.41,-1.8,-1.04,-0.2,0.59,1.25,1.74,2.08,2.37,2.69,2.99,3.14,3.18,3.19,3.2,3.15,3.01,2.83,2.62,2.38,2.09,1.76,1.4,1.01,0.59,0.15,-0.32,-0.82,-1.33,-1.86,-2.41,-2.95,-3.45,-3.86,-4.11,-4.14,-3.94,-3.54,-3.08,-2.63,-2.22,-1.83,-1.41,-0.89,-0.35,0.1,0.47,0.87,1.3,1.7,2.02,2.3,2.57,2.82,3.01,3.15,3.24,3.3,3.3,3.24,3.12,2.92,2.62,2.22,1.68,1.01,0.23,-0.6,-1.36,-2.0,-2.44,-2.71,-2.9,-3.08,-3.23,-3.34,-3.36,-3.25,-3.06,-2.9,-2.75,-2.51,-2.18,-1.82,-1.49,-1.15,-0.74,-0.3,0.14,0.57,1.03,1.5,1.98,2.46,2.93,3.37,3.76,4.03,4.13,4.03,3.71,3.21,2.64,2.07,1.57,1.14,0.7,0.2,-0.31,-0.8,-1.23,-1.57,-1.86,-2.19,-2.52,-2.77,-2.91,-3.01,-3.14,-3.22,-3.21,-3.14,-3.03,-2.89,-2.67,-2.37,-1.97,-1.49,-0.9,-0.19,0.59,1.38,2.1,2.67,3.04,3.23,3.31,3.34,3.37,3.38],"e":[3.14,2.53,0.68,-2.41,-3.75,-2.49,-0.49,1.56,3.14,3.57,0.93,-1.83,-3.06,-2.94,-1.67,0.6,3.67,3.44,1.53,-0.63,-2.43,-3.4,-2.89,0.57,2.73,3.2,2.37,0.58,-1.85,-4.13,-2.7,-0.4,1.67,3.0,3.24,1.75,-1.9,-3.26,-2.93,-1.5,0.58,2.92,3.9,1.65,-0.77,-2.5,-3.2,-2.66,-0.06,2.92,3.37],"c":[{"t":0.0,"s":[[0.0,-0.0],[0.16,0.05],[0.31,0.1],[0.47,0.15],[0.63,0.2],[0.79,0.25],[0.94,0.3],[1.1,0.35],[1.26,0.4],[1.41,0.45],[1.57,0.5],[1.73,0.55],[1.88,0.6],[2.04,0.65],[2.2,0.7],[2.36,0.75],[2.51,0.8],[2.67,0.85],[2.83,0.9],[2.98,0.95],[3.14,1.0]],"e":[-0.0,0.31,0.63,0.94,1.26,1.57,1.88,2.2,2.51,2.83,3.14]},{"t":0.21,"s":[[0.0,-0.0],[0.06,0.05],[0.14,0.1],[0.21,0.15],[0.27,0.2],[0.37,0.25],[0.46,0.3],[0.55,0.35],[0.66,0.4],[0.78,0.45],[0.91,0.5],[1.06,0.55],[1.21,0.6],[1.37,0.65],[1.53,0.7],[1.69,0.75],[1.84,0.8],[2.0,0.85],[2.16,0.9],[2.31,0.95],[2.47,1.0]],"e":[-0.0,0.13,0.28,0.46,0.66,0.91,1.21,1.53,1.84,2.16,2.47]},{"t":0.42,"s":[[0.0,-0.0],[-0.01,0.05],[-0.03,0.1],[-0.04,0.15],[-0.05,0.2],[-0.07,0.25],[-0.08,0.3],[-0.1,0.35],[-0.11,0.4],[-0.12,0.45],[-0.13,0.5],[-0.14,0.55],[-0.14,0.6],[-0.15,0.65],[-0.14,0.7],[-0.11,0.75],[-0.07,0.8],[0.0,0.85],[0.15,0.9],[0.3,0.95],[0.46,1.0]],"e":[0.0,-0.03,-0.05,-0.08,-0.11,-0.13,-0.15,-0.14,-0.07,0.15,0.46]},{"t":0.63,"s":[[0.0,-0.0],[-0.07,0.05],[-0.14,0.1],[-0.22,0.15],[-0.3,0.2],[-0.38,0.25],[-0.47,0.3],[-0.56,0.35],[-0.66,0.4],[-0.77,0.45],[-0.88,0.5],[-1.0,0.55],[-1.13,0.6],[-1.27,0.65],[-1.42,0.7],[-1.58,0.75],[-1.76,0.8],[-1.96,0.85],[-2.2,0.9],[-2.48,0.95],[-2.86,0.999]],"e":[0.0,-0.14,-0.3,-0.47,-0.66,-0.88,-1.13,-1.42,-1.76,-2.19,-2.9]},{"t":0.83,"s":[[0.0,-0.0],[-0.1,0.05],[-0.2,0.1],[-0.31,0.15],[-0.43,0.2],[-0.55,0.25],[-0.68,0.3],[-0.81,0.35],[-0.96,0.4],[-1.11,0.45],[-1.27,0.5],[-1.45,0.55],[-1.63,0.6],[-1.83,0.65],[-2.05,0.7],[-2.3,0.75],[-2.54,0.8],[-2.83,0.85],[-3.13,0.899],[-3.42,0.949],[-3.62,0.999]],"e":[0.0,-0.2,-0.43,-0.68,-0.96,-1.27,-1.63,-2.05,-2.55,-3.14,-3.63]},{"t":1.04,"s":[[0.0,-0.0],[-0.09,0.05],[-0.19,0.1],[-0.3,0.15],[-0.4,0.2],[-0.51,0.25],[-0.63,0.3],[-0.76,0.35],[-0.89,0.4],[-1.01,0.45],[-1.14,0.5],[-1.27,0.55],[-1.4,0.6],[-1.53,0.65],[-1.63,0.7],[-1.72,0.75],[-1.79,0.8],[-1.87,0.85],[-1.95,0.9],[-2.03,0.95],[-2.09,1.0]],"e":[0.0,-0.19,-0.4,-0.63,-0.88,-1.15,-1.41,-1.62,-1.8,-1.95,-2.09]},{"t":1.25,"s":[[0.0,-0.0],[-0.02,0.05],[-0.02,0.1],[-0.04,0.15],[-0.05,0.2],[-0.05,0.25],[-0.05,0.3],[-0.04,0.35],[-0.04,0.4],[-0.03,0.45],[-0.03,0.5],[-0.03,0.55],[-0.02,0.6],[-0.01,0.65],[-0.01,0.7],[0.01,0.75],[0.02,0.8],[0.03,0.85],[0.03,0.9],[0.04,0.95],[0.05,1.0]],"e":[0.0,-0.03,-0.04,-0.04,-0.04,-0.03,-0.02,-0.0,0.01,0.03,0.05]},{"t":1.46,"s":[[0.0,-0.0],[0.1,0.05],[0.2,0.1],[0.31,0.15],[0.43,0.2],[0.55,0.25],[0.68,0.3],[0.81,0.35],[0.94,0.4],[1.06,0.45],[1.18,0.5],[1.29,0.55],[1.4,0.6],[1.5,0.65],[1.59,0.7],[1.69,0.75],[1.77,0.8],[1.86,0.85],[1.95,0.9],[2.03,0.95],[2.11,1.0]],"e":[-0.0,0.21,0.43,0.68,0.93,1.19,1.4,1.6,1.78,1.95,2.11]}]};
+const pl=(p,w=3)=>`<polyline fill="none" stroke="var(--bar)" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" points="${p.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}"/>`;
+const dot=(x,y)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="var(--ink)"/>`;
+const label=(x,y,t,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const chain=v=>{const w=v.clientWidth,h=320,n=C.c.length,g=w/n,top=14,len=h-top-52,k=g*.72/3.62;v.setAttribute('viewBox',`0 0 ${w} ${h}`);
+v.innerHTML=`<rect x="0" y="0" width="${w}" height="${top-4}" fill="var(--soft)"/>`+C.c.map((q,i)=>{const x0=g*(i+.5);
+return `<line x1="${x0}" x2="${x0}" y1="${top}" y2="${top+len}" stroke="var(--line)"/>`+pl(q.s.map(([x,z])=>[x0+x*k,top+z*len]),4)+q.e.map((x,j)=>dot(x0+x*k,top+j/10*len)).join('')+label(x0,h-22,q.t.toFixed(2))}).join('')+label(w/2,h-4,'Time after release (s)')};
+const free=v=>{const w=v.clientWidth,h=320,l=34,r=8,X=t=>l+t/10*(w-l-r),Y=y=>14+(5-y)/10*(h-66);v.setAttribute('viewBox',`0 0 ${w} ${h}`);
+v.innerHTML=[-4,-2,0,2,4].map(y=>`<line x1="${l}" x2="${w-r}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)"/>`+label(l-8,Y(y)+4,String(y).replace('-','−'),'end')).join('')+[0,2,4,6,8,10].map(t=>label(X(t),h-26,t)).join('')
++label((l+w-r)/2,h-4,'Time after release (s)')+pl(C.s.map((y,i)=>[X(i*.04),Y(y)]))+C.e.map((y,i)=>dot(X(i*.2),Y(y))).join('')};
+const plots=new Map([[$('ch1'),chain],[$('ch2'),free]]);
+const rc=new ResizeObserver(q=>q.forEach(x=>plots.get(x.target)(x.target)));
+plots.forEach((f,v)=>{f(v);rc.observe(v)});
 $('tm').innerHTML=['v2412','v2506','v2512','v2606'].map(v=>`<tr><th>${v}</th><td>665 passed</td><td>665 passed</td><td>34 passed</td></tr>`).join('');
 }
 </script>
